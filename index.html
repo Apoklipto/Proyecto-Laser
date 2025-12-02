@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Láser: Tecnología y Aplicaciones Informáticas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <style>
+    @font-face {
+        font-family: 'Orbitron';
+        font-style: normal;
+        font-weight: 400;
+        src: url('fonts/Orbitron-Regular.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'Orbitron';
+        font-style: normal;
+        font-weight: 700;
+        src: url('fonts/Orbitron-Bold.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'Roboto';
+        font-style: normal;
+        font-weight: 300;
+        src: url('fonts/Roboto-Light.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'Roboto';
+        font-style: normal;
+        font-weight: 400;
+        src: url('fonts/Roboto-Regular.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'Roboto';
+        font-style: normal;
+        font-weight: 700;
+        src: url('fonts/Roboto-Bold.ttf') format('truetype');
+    }
+</style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>LáserTech</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#que-es"><i class="fas fa-question-circle"></i> ¿Qué es?</a></li>
+                <li><a href="#principios"><i class="fas fa-cogs"></i> Principios</a></li>
+                <li><a href="#propiedades"><i class="fas fa-chart-line"></i> Propiedades</a></li>
+                <li><a href="#aplicaciones"><i class="fas fa-laptop-code"></i> Aplicaciones</a></li>
+                <li><a href="#interactivo"><i class="fas fa-gamepad"></i> Interactivo</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="highlight">LÁSER</span>
+                <br>
+                Luz Amplificada por Emisión Estimulada de Radiación
+            </h1>
+            <p class="hero-subtitle">Explora la tecnología que revolucionó la informática y las comunicaciones</p>
+            <div class="hero-buttons">
+                <a href="#que-es" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Comenzar Viaje
+                </a>
+                <a href="#interactivo" class="btn btn-secondary">
+                    <i class="fas fa-flask"></i> Laboratorio Virtual
+                </a>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="laser-beam"></div>
+        </div>
+    </section>
+
+    <!-- Sección: ¿Qué es el láser? -->
+    <section id="que-es" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                ¿Qué es realmente el Láser?
+            </h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Definición Científica</h3>
+                    <p>El láser es un dispositivo que produce un haz de luz <strong>coherente</strong>, <strong>monocromático</strong> y <strong>dirigido</strong> mediante la emisión estimulada de fotones.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Historia Breve</h3>
+                    <p>Inventado en 1960 por Theodore Maiman. Acrónimo de: <em>Light Amplification by Stimulated Emission of Radiation</em>.</p>
+                </div>
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Características Únicas</h3>
+                    <ul>
+                        <li>Coherencia (fase constante)</li>
+                        <li>Monocromaticidad (un solo color)</li>
+                        <li>Direccionalidad (poco divergente)</li>
+                        <li>Alta intensidad</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Principios Básicos -->
+    <section id="principios" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-cogs"></i>
+                Principios de Funcionamiento
+            </h2>
+            <div class="principles-container">
+                <div class="principle-step">
+                    <div class="step-number">1</div>
+                    <h3>Emisión Estimulada</h3>
+                    <p>Un fotón estimula a un átomo excitado para emitir otro fotón idéntico en fase, dirección y frecuencia.</p>
+                </div>
+                <div class="principle-step">
+                    <div class="step-number">2</div>
+                    <h3>Medio Activo</h3>
+                    <p>Material (sólido, líquido o gas) donde ocurre la amplificación. Ejemplos: rubí, CO₂, semiconductores.</p>
+                </div>
+                <div class="principle-step">
+                    <div class="step-number">3</div>
+                    <h3>Inversión de Población</h3>
+                    <p>Más átomos en estado excitado que en estado base, necesario para la amplificación neta.</p>
+                </div>
+                <div class="principle-step">
+                    <div class="step-number">4</div>
+                    <h3>Cavidad Resonante</h3>
+                    <p>Espejos que reflejan los fotones múltiples veces a través del medio activo, amplificando la luz.</p>
+                </div>
+            </div>
+            <div class="diagram-container">
+                <!-- Diagrama interactivo se añadirá con JS -->
+                <div id="laserDiagram" class="laser-diagram">
+                    <div class="diagram-component" id="medioActivo">Medio Activo</div>
+                    <div class="diagram-component" id="espejo1">Espejo 100%</div>
+                    <div class="diagram-component" id="espejo2">Espejo 95%</div>
+                    <div class="diagram-beam"></div>
+                </div>
+                <button id="animateDiagram" class="btn">
+                    <i class="fas fa-play"></i> Ver Animación
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Propiedades -->
+    <section id="propiedades" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                Propiedades de Salida
+            </h2>
+            <div class="properties-grid">
+                <div class="property-card">
+                    <h3><i class="fas fa-wave-square"></i> Coherencia</h3>
+                    <div class="property-visual">
+                        <canvas id="coherenceCanvas" width="200" height="100"></canvas>
+                    </div>
+                    <p><strong>Espacial:</strong> Frente de onda uniforme</p>
+                    <p><strong>Temporal:</strong> Fase constante en el tiempo</p>
+                </div>
+                <div class="property-card">
+                    <h3><i class="fas fa-bullseye"></i> Colimación</h3>
+                    <div class="property-visual">
+                        <div class="collimation-beam"></div>
+                    </div>
+                    <p>Divergencia mínima (0.05° vs 180° de luz normal)</p>
+                    <p>Mantiene intensidad en largas distancias</p>
+                </div>
+                <div class="property-card">
+                    <h3><i class="fas fa-sun"></i> Intensidad</h3>
+                    <div class="property-visual">
+                        <div class="intensity-meter">
+                            <div class="intensity-bar" id="intensityBar"></div>
+                        </div>
+                    </div>
+                    <p>Alta potencia en área pequeña</p>
+                    <p>Puede alcanzar 10¹⁸ W/cm² (láseres pulsados)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Aplicaciones Informáticas -->
+    <section id="aplicaciones" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-laptop-code"></i>
+                Aplicaciones en Ingeniería Informática
+            </h2>
+            <div class="applications-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Comunicaciones</div>
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-fiber"></i> Fibra Óptica</h4>
+                        <p>Transmisión de datos a larga distancia con baja pérdida</p>
+                        <ul>
+                            <li>Internet de alta velocidad</li>
+                            <li>Redes de centros de datos</li>
+                            <li>Comunicaciones submarinas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Almacenamiento</div>
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-compact-disc"></i> Discos Ópticos</h4>
+                        <p>Lectura/escritura de datos mediante láser</p>
+                        <ul>
+                            <li>CD (780 nm), DVD (650 nm), Blu-ray (405 nm)</li>
+                            <li>Mayor densidad = longitud de onda más corta</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Hardware</div>
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-microchip"></i> Fabricación de Chips</h4>
+                        <p>Fotolitografía para circuitos integrados</p>
+                        <ul>
+                            <li>Patrones a escala nanométrica</li>
+                            <li>Láser UV extremo (EUV) para CPUs avanzados</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Interfaces</div>
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-mouse"></i> Periféricos</h4>
+                        <p>Dispositivos de entrada con precisión</p>
+                        <ul>
+                            <li>Ratones láser (mejor que ópticos)</li>
+                            <li>Escáneres 3D y LIDAR</li>
+                            <li>Reconocimiento gestual</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Interactiva -->
+    <section id="interactivo" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-gamepad"></i>
+                Laboratorio Virtual
+            </h2>
+            <div class="interactive-lab">
+                <div class="simulation-controls">
+                    <h3>Simulador de Propiedades del Láser</h3>
+                    <div class="control-group">
+                        <label for="wavelength">Longitud de Onda (nm):</label>
+                        <input type="range" id="wavelength" min="400" max="700" value="532">
+                        <span id="wavelengthValue">532 nm (Verde)</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="power">Potencia (mW):</label>
+                        <input type="range" id="power" min="1" max="1000" value="50">
+                        <span id="powerValue">50 mW</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="coherence">Coherencia:</label>
+                        <input type="range" id="coherence" min="1" max="10" value="8">
+                        <span id="coherenceValue">Alta</span>
+                    </div>
+                    <button id="applySettings" class="btn">
+                        <i class="fas fa-play-circle"></i> Aplicar Configuración
+                    </button>
+                </div>
+                <div class="simulation-visual">
+                    <div class="laser-output" id="laserOutput">
+                        <div class="laser-beam-preview" id="beamPreview"></div>
+                        <div class="laser-stats" id="laserStats">
+                            <p>Propiedades actuales:</p>
+                            <ul>
+                                <li>Color: <span id="statColor">Verde</span></li>
+                                <li>Potencia: <span id="statPower">50 mW</span></li>
+                                <li>Coherencia: <span id="statCoherence">Alta</span></li>
+                                <li>Divergencia: <span id="statDivergence">0.05°</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Trabajo de Fin de Curso</h4>
+                    <p>Tecnologías Web Aplicadas a la Divulgación Científica</p>
+                    <p>Responsable: Luis Angel Arias Lutggard</p>
+                    <p>Equipo: </p>
+                    <p>Sergio Miguel Cabrera Falcon</p>
+                    <p>Pablo Olivera Santiesteban</p>
+                    <p>Juan Luis Palma Gamboa</p>
+                    <p>Misael Gonzales Navarrete</p>
+                    <p>Dainovis Escobar Pino</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-book"></i> Recursos</h4>
+                    <ul>
+                        <li>
+                            <a href="https://ocw.mit.edu/courses/6-974-fundamentals-of-photonics-quantum-electronics-spring-2006/" target="_blank" rel="noopener">
+                                <i class="fas fa-graduation-cap"></i> Curso Académico (MIT)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.rp-photonics.com/encyclopedia.html" target="_blank" rel="noopener">
+                                <i class="fas fa-search"></i> Enciclopedia Técnica
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/microsoft/Quantum" target="_blank" rel="noopener">
+                                <i class="fab fa-github"></i> Código en GitHub
+                            </a>
+                        S</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-share-alt"></i> Compartir</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-codepen"></i></a>
+                        <a href="#"><i class="fas fa-file-pdf"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LáserTech - Proyecto Educativo | Física Aplicada a la Informática</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

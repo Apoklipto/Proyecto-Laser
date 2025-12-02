@@ -1,0 +1,996 @@
+/*Ño asere aqui van las variables y el Reset*/
+:root {
+    /* Tema claro (por defecto) */
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --accent-color: #ff416c;
+    --dark-color: #121212;
+    --light-color: #f8f9fa;
+    --text-color: #333;
+    --text-light: #fff;
+    
+    /* Variables específicas para hero en modo claro */
+    --hero-bg-color-1: #f5f7fa;
+    --hero-bg-color-2: #c3cfe2;
+    --hero-text-color: #333;
+    --hero-title-gradient: linear-gradient(45deg, #6a11cb, #2575fc, #ff416c);
+    --hero-content-bg: rgba(255, 255, 255, 0.85);
+    --hero-content-border: rgba(0, 0, 0, 0.1);
+    --hero-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    
+    /* Colores láser para modo claro */
+    --laser-beam-1: rgba(106, 17, 203, 0.6);
+    --laser-beam-2: rgba(37, 117, 252, 0.6);
+    --laser-beam-3: rgba(255, 65, 108, 0.6);
+    
+    --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    /* Tema oscuro */
+    --dark-color: #f8f9fa;
+    --light-color: #121212;
+    --text-color: #f8f9fa;
+    --text-light: #121212;
+    
+    /* Variables específicas para hero en modo oscuro */
+    --hero-bg-color-1: #0a0a0a;
+    --hero-bg-color-2: #121212;
+    --hero-text-color: #fff;
+    --hero-title-gradient: linear-gradient(45deg, #ff416c, #6a11cb, #2575fc);
+    --hero-content-bg: rgba(10, 10, 10, 0.7);
+    --hero-content-border: rgba(255, 255, 255, 0.1);
+    --hero-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                   0 0 50px rgba(106, 17, 203, 0.3),
+                   0 0 100px rgba(37, 117, 252, 0.2);
+    
+    /* Colores láser para modo oscuro (más brillantes) */
+    --laser-beam-1: rgba(106, 17, 203, 0.9);
+    --laser-beam-2: rgba(37, 117, 252, 0.9);
+    --laser-beam-3: rgba(255, 65, 108, 0.9);
+    
+    --shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-color);
+    transition: var(--o-transition);
+}
+
+/*Esta parte la puse solo para darle un toque a la navegacion*/
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    background-origin: blur(10px);
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    transition: var(--o-transition);
+}
+
+[data-theme="dark"] .navbar {
+    background: rgba(18, 18, 18, 0.95);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-family: 'Orbiton', sans-serif;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    border-radius: 20px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu li a i {
+    margin-right: 5px;
+}
+
+.nav-menu li a:hover {
+    background: var(--gradient);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.theme-toggle {
+    background: var(--gradient);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    transform: rotate(30deg);
+}
+
+/*Asere esta es la seccion Hero*/
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    
+    /* Gradiente base que cambia con el tema */
+    background: 
+        radial-gradient(
+            circle at 20% 80%,
+            var(--primary-color) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            var(--secondary-color) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 40% 40%,
+            var(--accent-color) 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            var(--hero-bg-color-1) 0%,
+            var(--hero-bg-color-2) 100%
+        );
+    
+    /* Efecto de partículas brillantes */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 90% 30%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 20% 90%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 300px 300px;
+    
+    /* Efecto de rejilla sutil */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.hero::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, 
+            transparent 0%, 
+            var(--primary-color) 50%, 
+            transparent 100%
+        );
+    animation: laserScan 15s linear infinite;
+    pointer-events: none;
+    opacity: 0.1;
+}
+/* Haz de láser principal animado */
+.laser-main-beam {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    height: 0;
+    background: linear-gradient(to top, 
+        rgba(255, 65, 108, 0) 0%,
+        var(--laser-beam-3) 30%,
+        var(--laser-beam-1) 70%,
+        var(--laser-beam-2) 100%
+    );
+    transform: translateX(-50%);
+    animation: laserBeam 4s ease-in-out infinite;
+    filter: blur(1px);
+    box-shadow: 
+        0 0 20px var(--laser-beam-3),
+        0 0 40px var(--laser-beam-1),
+        0 0 60px var(--laser-beam-2);
+}
+
+/* Haces de láser secundarios */
+/* Haces de láser secundarios */
+.laser-secondary-1 {
+    position: absolute;
+    bottom: 0;
+    left: 30%;
+    width: 2px;
+    height: 0;
+    background: linear-gradient(to top, 
+        transparent 0%,
+        var(--laser-beam-2) 70%,
+        var(--laser-beam-2) 100%
+    );
+    animation: laserBeam 3s ease-in-out infinite 0.5s;
+    filter: blur(0.5px);
+}
+
+.laser-secondary-2 {
+    position: absolute;
+    bottom: 0;
+    left: 70%;
+    width: 2px;
+    height: 0;
+    background: linear-gradient(to top, 
+        transparent 0%,
+        var(--laser-beam-1) 70%,
+        var(--laser-beam-1) 100%
+    );
+    animation: laserBeam 3.5s ease-in-out infinite 1s;
+    filter: blur(0.5px);
+}
+
+/* Puntos de impacto láser */
+.laser-impact {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(
+        circle,
+        var(--laser-beam-3) 0%,
+        rgba(255, 65, 108, 0.4) 30%,
+        transparent 70%
+    );
+    transform: translate(-50%, 50%);
+    animation: laserImpact 4s ease-in-out infinite;
+    border-radius: 50%;
+}
+
+/* Anillos de expansión */
+.ripple {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--laser-beam-2);
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+    animation: rippleEffect 2s linear infinite;
+    opacity: 0.6;
+}
+
+.ripple:nth-child(2) {
+    animation-delay: 0.5s;
+    border-color: var(--laser-beam-1);
+}
+
+.ripple:nth-child(3) {
+    animation-delay: 1s;
+    border-color: var(--laser-beam-3);
+}
+
+/* ANIMACIONES */
+@keyframes laserScan {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes laserBeam {
+    0%, 100% {
+        height: 0;
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    50% {
+        height: 100vh;
+        opacity: 1;
+    }
+    90% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes laserImpact {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, 50%) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, 50%) scale(1);
+    }
+}
+
+@keyframes rippleEffect {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+    }
+    100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* Efecto de partículas flotantes */
+.floating-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+}
+
+.floating-particle:nth-child(1) {
+    width: 3px;
+    height: 3px;
+    top: 20%;
+    left: 10%;
+    animation-duration: 25s;
+}
+
+.floating-particle:nth-child(2) {
+    width: 2px;
+    height: 2px;
+    top: 60%;
+    left: 80%;
+    animation-duration: 20s;
+    animation-delay: 5s;
+}
+
+.floating-particle:nth-child(3) {
+    width: 4px;
+    height: 4px;
+    top: 40%;
+    left: 20%;
+    animation-duration: 30s;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+    background: var(--hero-content-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--hero-content-border);
+    box-shadow: var(--hero-shadow);
+    color: var(--hero-text-color);
+}
+
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    background: var(--hero-title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+/* Efecto de brillo en el título */
+.hero-title::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateX(-100%);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateX(100%);
+    }
+}
+
+.highlight {
+    color: var(--accent-color);
+    -webkit-text-fill-color: var(--accent-color);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--hero-text-color);
+    opacity: 0.8;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-buttons{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn{
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn i{
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        90deg,
+        var(--primary-color) 0%,
+        var(--secondary-color) 50%,
+        var(--primary-color) 100%
+    );
+    background-size: 200% 100%;
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-position: -100% 0;
+    transform: translateY(-3px);
+    box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.3),
+        0 0 20px var(--primary-color),
+        0 0 40px var(--secondary-color);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%
+    );
+    transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content {
+        margin: 0 1rem;
+        padding: 1.5rem;
+    }
+    
+    .laser-main-beam {
+        width: 2px;
+    }
+}
+
+.btn-secondary{
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content {
+        margin: 0 1rem;
+        padding: 1.5rem;
+    }
+    
+    .laser-main-beam {
+        width: 2px;
+    }
+}
+
+/*Esta parte es de la animacion Laser*/
+.laser-beam{
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    background: linear-gradient(to top, var(--accent-color), transparent);
+    animation: laserShot 3s infinite;
+    transform-origin: bottom;
+}
+
+@keyframes laserShot{
+    0%, 100% {
+        height: 0;
+        opacity: 0;
+    }
+    50% {
+        height: 100vh;
+        opacity: 0.5;
+    }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5;}
+    50% { opacity: 1;}
+    100% {opacity: 0.5;}
+}
+
+.laser-main-beam {
+    animation: laserShot 3s infinite;
+}
+
+
+/*Secciones generales(por si no entiendes esta parte es de las cosas en general si te fijas pendejo veras las variables y las funciones de las mismas)*/
+.section{
+    padding: 5rem 2rem;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title{
+    font-family: 'Orbiton', sans-serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.dark-section {
+    background: var(--gradient);
+    color: white;
+}
+
+.dark-section .section-title {
+    color: white;
+}
+
+/* Tarjetas de contenido */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.content-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+}
+
+[data-theme="dark"] .content-card {
+    background: #1a1a1a;
+}
+
+.content-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Línea de tiempo */
+.applications-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 3rem auto;
+}
+
+.applications-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent-color);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-date {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    top: -10px;
+}
+
+.timeline-content {
+    width: calc(50% - 30px);
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .timeline-content {
+    background: #1a1a1a;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-left: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-right: auto;
+}
+
+/* Laboratorio interactivo */
+.interactive-lab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.simulation-controls {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .simulation-controls {
+    background: #1a1a1a;
+}
+
+.control-group {
+    margin-bottom: 1.5rem;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    margin: 0.5rem 0;
+}
+
+.laser-output {
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 15px;
+    padding: 2rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.laser-beam-preview {
+    width: 80%;
+    height: 100px;
+    background: linear-gradient(90deg, #00ff00, transparent);
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.laser-stats {
+    color: white;
+    text-align: center;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-color);
+    color: var(--text-light);
+    padding: 3rem 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .interactive-lab {
+        grid-template-columns: 1fr;
+    }
+    
+    .applications-timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-content {
+        width: calc(100% - 60px);
+        margin-left: 60px !important;
+    }
+    
+    .timeline-date {
+        left: 30px;
+        transform: none;
+    }
+}
+
+/* ===========================================
+   INDICADOR DE SCROLL
+   =========================================== 
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    z-index: 3;
+}
+
+.mouse {
+    width: 30px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    margin: 10px auto;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 2s infinite;
+}
+
+@keyframes scrollWheel {
+    0% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+}*/
+
+/* En modo claro, hacer los láser más sutiles */
+[data-theme="light"] .laser-main-beam,
+[data-theme="light"] .laser-secondary-1,
+[data-theme="light"] .laser-secondary-2 {
+    opacity: 0.7;
+}
+
+[data-theme="light"] .laser-impact {
+    opacity: 0.5;
+}
+
+[data-theme="light"] .ripple {
+    opacity: 0.4;
+}
+
+[data-theme="light"] .floating-particle {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .hero::before {
+    opacity: 0.05;
+}
+
+/* En modo oscuro, aumentar brillo */
+[data-theme="dark"] .laser-main-beam,
+[data-theme="dark"] .laser-secondary-1,
+[data-theme="dark"] .laser-secondary-2 {
+    opacity: 1;
+}
+
+[data-theme="dark"] .laser-impact {
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .ripple {
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .hero::before {
+    opacity: 0.15;
+}
+
+.content-card,
+.timeline-content,
+.property-card,
+.simulation-controls {
+    color: var(--text-color) !important;
+}
+
+.content-card a,
+.timeline-content a,
+.property-card a {
+    color: var(--primary-color);
+}
+
+.applications-timeline::before{
+    background-color: var(--accent-color);
+}
+
+[data-theme="light"] .content-card,
+[data-theme="light"] .timeline-content,
+[data-theme="light"] .property-card {
+    background-color: white !important;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+
+[data-theme="dark"] .content-card,
+[data-theme="dark"] .timeline-content,
+[data-theme="dark"] .property-card {
+    background-color: #1a1a1a !important;
+}
